@@ -112,3 +112,34 @@ html[data-theme="dark"] .filters button[aria-pressed="true"] {
 html[data-theme="dark"] .navlinks a[aria-current="page"] {
   color: var(--orange);
 }
+/* Semester collections and project-specific links */
+.semester-block{margin-top:42px}
+.semester-heading{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.semester-heading h3{font:400 29px/1.2 Georgia,serif;margin:8px 0}
+.course-block{margin:24px 0 34px}
+.course-block h4{font-size:17px;font-weight:600;color:var(--orange);margin:0 0 14px}
+.project-actions{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.project-actions a{display:inline-block;margin:0;font-weight:400}
+.idw-cover{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#172b3b;color:#f6f4ed;padding:12px;text-align:center;font-size:12px}
+.idw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(180px,90%);font-variant-numeric:tabular-nums}
+.idw-grid span{background:#dce7e5;color:#182d38;padding:7px 4px;border-radius:3px;font-size:13px;font-weight:bold}
+.idw-grid .estimated{background:#b4d2bf;color:#183d2d}
+.viewer-visual .idw-cover{height:auto;min-height:220px;width:min(420px,95%);border-radius:8px}
+.footer-partners .affiliations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.affiliations a{max-width:none;min-width:0}
+.partner-logo{width:100%;height:88px;padding:12px;background:#fff;border:1px solid #e8e8e8;border-radius:6px}
+.partner-logo img{width:100%;height:100%;max-height:64px;object-fit:contain}
+@media(max-width:700px){.footer-partners .affiliations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* A course with one project uses the full row rather than leaving two empty columns. */
+.course-block .project-grid:has(>.project:only-child){grid-template-columns:1fr}
+.course-block .project-grid>.project:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.course-block .project-grid>.project:only-child .thumb-button{height:100%;min-height:220px}
+.course-block .project-grid:has(>.project:nth-child(4)):not(:has(>.project:nth-child(5))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.partner-logo{overflow:hidden}
+.partner-logo img[src$="/plus.webp"],.partner-logo img[src$="/upol.webp"]{transform:scale(1.38)}
+@media(max-width:600px){
+ .course-block .project-grid>.project:only-child{display:block}
+ .course-block .project-grid>.project:only-child .thumb-button{height:180px;min-height:0}
+ .course-block .project-grid:has(>.project:nth-child(4)):not(:has(>.project:nth-child(5))){grid-template-columns:1fr}
+ .partner-logo img[src$="/plus.webp"],.partner-logo img[src$="/upol.webp"]{transform:scale(1.2)}
+}
